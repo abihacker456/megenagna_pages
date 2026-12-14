@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Megenagna</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 640px; margin: 0 auto; padding: 24px; text-align: center; }
+        h1 { color: #1a1a1a; }
+        .button { display: inline-block; background-color: #b45f06; color: white; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px; margin-top: 16px; }
+        .button.secondary { background-color: transparent; color: #b45f06; border: 2px solid #b45f06; }
+        .note { color: #777; font-size: 0.9em; margin-top: 24px; }
+    </style>
+</head>
+<body>
+    <h1>Megenagna</h1>
+    <p id="message">Opening the app…</p>
+
+    <a id="open" class="button" href="https://megenagna.com.et/">Open Megenagna</a>
+    <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.megenagna.app" rel="noopener">
+        Get it on Google Play
+    </a>
+
+    <p class="note">If the app doesn't open, install Megenagna first, then tap the button again.</p>
+
+    <script>
+        (function () {
+            // Accepts /join/<community-id> (and any deployment sub-path).
+            var match = window.location.pathname.match(/\/join\/([A-Za-z0-9-]{1,128})\/?$/);
+            if (!match) {
+                document.getElementById("message").textContent = "This page doesn't exist. You can open Megenagna or get it on Google Play below.";
+                return;
+            }
+
+            var id = match[1];
+            var deepLink = "megenagna://join/" + id;
+            var open = document.getElementById("open");
+            open.href = deepLink;
+            open.textContent = "Open invitation in Megenagna";
+            document.getElementById("message").textContent = "You were invited to a community on Megenagna.";
+
+            // Best effort: browsers may block a scheme redirect without a tap,
+            // so the button above stays as the reliable path.
+            setTimeout(function () {
+                window.location.href = deepLink;
+            }, 400);
+        })();
+    </script>
+</body>
+</html>
