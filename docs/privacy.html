@@ -1,92 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Megenagna</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
-        h1 { color: #1a1a1a; border-bottom: 2px solid #eaeaea; padding-bottom: 10px; }
-        h2 { color: #2c3e50; margin-top: 30px; }
-        p { margin-bottom: 15px; }
-        ul { margin-bottom: 15px; }
-        .footer { margin-top: 50px; font-size: 0.9em; color: #777; border-top: 1px solid #eaeaea; padding-top: 20px; text-align: center; }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Megenagna — Privacy Policy</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: #0f1115;
+      color: #f5f7fa;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 720px; margin: 0 auto; }
+    .mark {
+      width: 56px; height: 56px; margin: 0 auto 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffb347, #ff7a59);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 24px; color: #1a1a1a;
+    }
+    h1 { text-align: center; font-size: 1.6rem; margin: 0 0 4px; }
+    .updated { text-align: center; color: #8d96a3; font-size: 0.85rem; margin: 0 0 32px; }
+    h2 { color: #ffb347; font-size: 1.15rem; margin: 32px 0 8px; }
+    p, li { color: #d6dae2; font-size: 0.95rem; }
+    ul { padding-left: 20px; }
+    a { color: #ff8a5c; }
+    .card {
+      background: #181b22; border: 1px solid #2a2f3a; border-radius: 16px;
+      padding: 16px 20px; margin: 16px 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #2a2f3a; font-size: 0.9rem; }
+    th { color: #ffb347; }
+  </style>
 </head>
 <body>
+<main>
+  <div class="mark">M</div>
+  <h1>Megenagna — Privacy Policy</h1>
+  <p class="updated">Last updated: December 2026</p>
 
-    <h1>Privacy Policy</h1>
-    <p><strong>Last Updated:</strong> December 9, 2026</p>
+  <p>Megenagna (“we”, “our”, the app) is a social community app operated from Ethiopia.
+  This policy explains what data the app collects, how it is used, and — most
+  importantly — how and when it is <strong>automatically deleted</strong>.</p>
 
-    <p>Megenagna ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application.</p>
+  <h2>1. Data we collect</h2>
+  <ul>
+    <li><strong>Account:</strong> e-mail address, username, display name, optional
+    profile photo and bio. You can delete your account at any time from
+    Profile → Delete Account.</li>
+    <li><strong>Content you create:</strong> posts, comments, direct messages,
+    community posts, uploaded images, voice notes, videos and files.</li>
+    <li><strong>Activity data:</strong> likes, reposts, follows, community
+    memberships, daily-streak points, virtual coins and gift history (virtual
+    items only — they have no monetary value).</li>
+    <li><strong>Presence:</strong> online status and “last seen” time, and
+    “seen” ticks on direct messages.</li>
+    <li><strong>Technical:</strong> push-notification tokens (Firebase Cloud
+    Messaging) and anonymous crash reports (Firebase Crashlytics). We do not
+    collect an advertising ID and we do not send you marketing e-mails.</li>
+  </ul>
 
-    <h2>1. Information We Collect</h2>
-    <p>We collect information you provide directly to us, including:</p>
-    <ul>
-        <li><strong>Account Information:</strong> Email address and password (hashed by our authentication provider, Supabase).</li>
-        <li><strong>Profile Information:</strong> Display name, username, bio, and profile picture.</li>
-        <li><strong>User Content:</strong> Text, images, audio, and video you upload to communities, feeds, or chats.</li>
-        <li><strong>AI Interactions:</strong> Prompts you send to the in-app Assistant and the text of content processed by our automated safety check (see section 3).</li>
-        <li><strong>Deletion Requests:</strong> If you ask us to delete your account on our website, we collect the email address you enter and any reason you choose to share.</li>
-        <li><strong>Payment Information:</strong> Purchases are processed by Google Play Billing. We do not collect or store your credit card information.</li>
-    </ul>
-    <p>We also automatically collect certain information:</p>
-    <ul>
-        <li><strong>Device Data:</strong> Device type, operating system version, and unique device tokens (for push notifications via Firebase Cloud Messaging).</li>
-        <li><strong>Usage Data:</strong> Interactions with the app, such as likes, comments, and chat history.</li>
-    </ul>
+  <h2>2. Automatic data deletion (retention)</h2>
+  <div class="card">
+  <p>To keep the service light and private, content is deleted from our servers
+  automatically. You do not have to do anything:</p>
+  <table>
+    <tr><th>Data</th><th>Deleted after</th></tr>
+    <tr><td>Home feed posts</td><td>15 days</td></tr>
+    <tr><td>Community posts (channels)</td><td>15 days</td></tr>
+    <tr><td>Chat media (images, voice notes, videos)</td><td>10 days</td></tr>
+    <tr><td>Chat text messages</td><td>30 days</td></tr>
+    <tr><td>Notifications</td><td>10 days</td></tr>
+    <tr><td>Media whose post/message was deleted</td><td>within about 24 hours</td></tr>
+  </table>
+  <p>When content is deleted from our servers, the app also removes it from
+  its local cache on your device. Files you deliberately save to your device
+  (for example to your gallery or downloads) are yours and are not touched.
+  Deleting a post, message, community or your account removes it from the
+  servers and from other users’ devices.</p>
+  </div>
 
-    <h2>2. How We Use Your Information</h2>
-    <p>We use the collected information to:</p>
-    <ul>
-        <li>Provide, maintain, and improve the Megenagna app.</li>
-        <li>Deliver push notifications (e.g., new messages, likes, community activity).</li>
-        <li>Personalize your experience, including ranking posts in your Home feed using our engagement algorithm.</li>
-        <li>Answer your questions and open screens for you through the in-app Assistant.</li>
-        <li>Monitor and enforce our Terms of Service, including anti-spam, automated content safety checks, and abuse prevention.</li>
-        <li>Process premium subscription purchases.</li>
-        <li>Send you account emails (confirmation, password reset) when you request them.</li>
-    </ul>
+  <h2>3. Calls and live streams</h2>
+  <p>Audio and video calls and live streams are relayed in real time by Agora and
+  are <strong>never recorded or stored</strong> by Megenagna. Signaling data
+  (ring, accept, decline, end) is ephemeral and is not saved. Do not record
+  other people without their consent.</p>
 
-    <h2>3. AI Features and Automated Moderation</h2>
-    <p><strong>Assistant.</strong> When you use the Assistant, your prompt and a short excerpt of the conversation are sent through our Supabase backend to Google's Gemini API to generate the answer. Do not share sensitive personal information (passwords, ID numbers, financial details) with the Assistant.</p>
-    <p><strong>Content safety.</strong> Text in new posts, comments, and messages is automatically classified by the Gemini API for categories such as hate, harassment, sexual content, violence, self-harm, illegal activity, and spam. We store the classification result (allowed or not, category, severity, short reason) but not a separate copy of your content for this purpose. Content that clearly violates our Terms may be hidden automatically. You can appeal by contacting us or using the in-app report option.</p>
-    <p>We do not use your content to train AI models. AI providers process the data under their own terms and do not receive your account credentials.</p>
+  <h2>4. How data is stored and protected</h2>
+  <ul>
+    <li>All media is stored in private storage buckets and is only accessible
+    through short-lived signed links.</li>
+    <li>Every data table is protected by row-level security, so users can only
+    read and change what belongs to them.</li>
+    <li>All connections use HTTPS/TLS. Screens with sensitive content block
+    screenshots on supported devices.</li>
+    <li>We never sell your data and we do not use third-party advertising or
+    tracking SDKs.</li>
+  </ul>
 
-    <h2>4. Third-Party Services</h2>
-    <p>We use trusted third-party services that may collect information used to identify you:</p>
-    <ul>
-        <li><strong>Supabase:</strong> Used for secure authentication, database storage, file hosting, and running our backend functions.</li>
-        <li><strong>Google Play Services &amp; Billing:</strong> Used for app distribution, crash reporting, and processing premium subscriptions.</li>
-        <li><strong>Firebase Cloud Messaging (FCM):</strong> Used to send push notifications to your device.</li>
-        <li><strong>Google AdMob:</strong> We may display advertisements. AdMob may collect device identifiers to serve personalized ads.</li>
-        <li><strong>Google Gemini API:</strong> Used to generate Assistant answers and to classify content for safety.</li>
-        <li><strong>Resend:</strong> Used to deliver account emails (verification, password reset).</li>
-        <li><strong>Agora:</strong> Relays audio and video for in-app calls. Calls are not recorded or stored.</li>
-    </ul>
+  <h2>5. Who can see your data</h2>
+  <p>Community posts and profiles are visible to other users as designed
+  (public or community members). Direct messages are visible only to their
+  participants. Private communities are visible only to members. Moderators
+  may review reported content, and can remove content or accounts that break
+  the <a href="terms.html">Terms of Service</a>.</p>
 
-    <h2>5. Data Retention and Deletion</h2>
-    <p>We retain your data as long as your account is active. You can delete your account directly in the app (<strong>Profile &rarr; Delete Account</strong>) or request deletion on our website at <a href="https://megenagna.com.et/account-deletion.html">https://megenagna.com.et/account-deletion.html</a>. Web requests are verified and processed within 7 business days. Deleting your account removes your profile and personal data; orphaned media files (no longer referenced by any post or message) are automatically purged from our servers every 24 hours. Limited records (such as purchase receipts required by law) may be kept as described on the deletion page.</p>
-    <p><strong>Chats (direct messages and community channels):</strong> media (images, audio, video) is deleted from our servers after 10 days and messages after 30 days. This minimizes the personal data we store and keeps the service affordable for everyone. Copies that already exist on your device are not affected. Posts you publish are not deleted automatically - you can delete them yourself at any time. Notifications are removed after 10 days.</p>
+  <h2>6. Your rights</h2>
+  <ul>
+    <li><strong>Access & correction:</strong> edit your profile in the app at
+    any time.</li>
+    <li><strong>Deletion:</strong> delete posts, messages, comments and
+    communities at any time; delete your whole account from Profile →
+    Delete Account. Account deletion removes your profile, membership and
+    personal data. Content may be retained briefly where required for
+    moderation, security or legal obligations. If you cannot use the app,
+    request deletion on our web page:
+    <a href="account-deletion.html">megenagna.com.et/account-deletion.html</a>.</li>
+    <li><strong>Objection / withdrawal:</strong> you may turn off notifications
+    or stop using any feature at any time.</li>
+  </ul>
+  <p>To exercise any right, contact us at
+  <a href="mailto:support@megenagna.com.et">support@megenagna.com.et</a>.</p>
 
-    <h2>6. Children's Privacy</h2>
-    <p>Megenagna does not knowingly collect personal information from children under the age of 13. If we discover that a child under 13 has provided us with personal information, we will delete it immediately.</p>
+  <h2>7. Children</h2>
+  <p>Megenagna is rated Teen (13+) and is not directed at children under 13.
+  Accounts of users under 13 will be removed when we become aware of them.</p>
 
-    <h2>7. Your Rights</h2>
-    <p>Depending on your location (e.g., GDPR, CCPA), you may have the right to access, update, or delete your personal information. You can exercise these rights directly within the app's settings, through the deletion page above, or by contacting us.</p>
+  <h2>8. International users</h2>
+  <p>The service is operated from Ethiopia. If you use it from another country,
+  your data is still processed for the purposes described here.</p>
 
-    <h2>8. Security</h2>
-    <p>We implement industry-standard security measures, including Row Level Security (RLS) on our database, to protect your data. However, no method of transmission over the internet or electronic storage is 100% secure.</p>
+  <h2>9. Changes to this policy</h2>
+  <p>We may update this policy to reflect changes in the app or the law. The
+  “Last updated” date above always shows the current version. Continued use of
+  the app after an update means you accept the revised policy.</p>
 
-    <h2>9. Changes to this Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Material changes will be announced in the app or on this page, and the "Last Updated" date above will change.</p>
-
-    <h2>10. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at: <strong>endaleabinet67@gmail.com</strong></p>
-
-    <div class="footer">
-        &copy; 2026 Megenagna. All rights reserved.
-    </div>
-
+  <h2>10. Contact</h2>
+  <p>Questions or requests: <a href="mailto:support@megenagna.com.et">support@megenagna.com.et</a>.</p>
+</main>
 </body>
 </html>

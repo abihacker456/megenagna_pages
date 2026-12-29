@@ -1,137 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Deletion - Megenagna</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
-        h1 { color: #1a1a1a; border-bottom: 2px solid #eaeaea; padding-bottom: 10px; }
-        h2 { color: #2c3e50; margin-top: 30px; }
-        h3 { color: #2c3e50; }
-        p { margin-bottom: 15px; }
-        ul { margin-bottom: 15px; }
-
-        .button-container { margin: 30px 0; }
-        .button {
-            display: inline-block;
-            background-color: #d32f2f;
-            color: white;
-            padding: 14px 28px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-            border: 0;
-            transition: background-color 0.2s ease;
-        }
-        .button:hover { background-color: #b71c1c; }
-        .button:disabled { background-color: #999; cursor: not-allowed; }
-
-        .box { background-color: #f9f9f9; border-left: 4px solid #d32f2f; padding: 15px; margin: 20px 0; }
-        .email-text { font-weight: bold; font-size: 1.1em; color: #d32f2f; user-select: all; }
-        .footer { margin-top: 50px; font-size: 0.9em; color: #777; border-top: 1px solid #eaeaea; padding-top: 20px; text-align: center; }
-
-        form.deletion-form { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 20px 0; }
-        label { display: block; font-weight: 600; margin: 14px 0 6px; font-size: 0.95em; }
-        input[type=email], textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
-        textarea { min-height: 70px; resize: vertical; }
-        .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
-        .banner { padding: 14px 16px; border-radius: 8px; margin: 18px 0; font-weight: 600; }
-        .banner.ok { background: #e6f4ea; color: #1b6e2f; border: 1px solid #b7dfc2; }
-        .banner.err { background: #fdecea; color: #a41c1c; border: 1px solid #f5c6c2; }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Megenagna — Delete your account</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: #0f1115;
+      color: #f5f7fa;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main { max-width: 640px; margin: 0 auto; }
+    .mark {
+      width: 56px; height: 56px; margin: 0 auto 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffb347, #ff7a59);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 24px; color: #1a1a1a;
+    }
+    h1 { text-align: center; font-size: 1.5rem; margin: 0 0 4px; }
+    .updated { text-align: center; color: #8d96a3; font-size: 0.85rem; margin: 0 0 28px; }
+    h2 { color: #ffb347; font-size: 1.15rem; margin: 28px 0 8px; }
+    p, li { color: #d6dae2; font-size: 0.95rem; }
+    ul { padding-left: 20px; }
+    a { color: #ff8a5c; }
+    .card {
+      background: #181b22; border: 1px solid #2a2f3a; border-radius: 16px;
+      padding: 16px 20px; margin: 16px 0;
+    }
+    label { display: block; font-weight: 600; margin: 16px 0 6px; font-size: 0.9rem; }
+    input[type=email], textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #2a2f3a;
+      border-radius: 10px; font: inherit; background: #0f1115; color: inherit;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-weight: 400; }
+    button {
+      margin-top: 20px; width: 100%; padding: 13px 16px; border: 0;
+      border-radius: 12px; background: #ff8a5c; color: #1a1a1a;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+    }
+    button:hover { background: #ffb347; }
+    .note { font-size: 0.85rem; color: #8d96a3; }
+    .ok { color: #4ade80; }
+    .err { color: #f87171; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
+<main>
+  <div class="mark">M</div>
+  <h1>Delete your Megenagna account</h1>
+  <p class="updated">Account &amp; data deletion</p>
 
-    <h1>Account Deletion Request</h1>
+  <div id="resultOk" class="card hidden">
+    <h2 class="ok">Request received</h2>
+    <p>Your deletion request has been recorded. We may e-mail you at the address
+    you provided to verify that you own the account, then your account and its
+    content will be deleted within 7 days.</p>
+    <p class="note">Changed your mind? Just ignore the verification e-mail.</p>
+  </div>
 
-    <div id="banner" class="banner" style="display:none"></div>
+  <div id="resultError" class="card hidden">
+    <h2 class="err">Request not sent</h2>
+    <p>Something went wrong while sending your request. Check your e-mail
+    address and try again. You can also delete your account directly in the
+    app: <strong>Profile → Delete Account</strong>.</p>
+  </div>
 
-    <p>At <strong>Megenagna</strong>, we respect your privacy and your right to control your data. If you wish to permanently delete your account and all associated data, you can do so directly within the app, or by using the web request method below.</p>
+  <div class="card">
+    <p>The fastest way to delete your account is directly in the app:
+    <strong>Profile → Delete Account</strong>. That removes your profile and
+    personal data immediately.</p>
+    <p>If you no longer have the app installed, use the form below to request
+    deletion. The same option is available by e-mail at
+    <a href="mailto:support@megenagna.com.et">support@megenagna.com.et</a>.</p>
 
-    <h2>How to Delete Your Account</h2>
-
-    <h3>Option 1: In-App Deletion (Fastest)</h3>
-    <p>If you still have the app installed, you can delete your account immediately:</p>
+    <h2>What we delete</h2>
     <ul>
-        <li>Open the Megenagna app.</li>
-        <li>Go to your <strong>Profile</strong> tab.</li>
-        <li>Tap on <strong>Account Settings</strong>.</li>
-        <li>Scroll down to the bottom and tap <strong>Delete Account</strong>.</li>
+      <li>Your profile (name, username, bio, avatar, e-mail)</li>
+      <li>Your posts, comments, likes, messages and uploaded media</li>
+      <li>Community memberships and push-notification tokens</li>
     </ul>
+    <p class="note">We may keep a minimal record where the law requires it, and
+    anonymised moderation records that are no longer linked to your profile
+    after deletion. See the <a href="privacy.html">Privacy Policy</a> for the
+    automatic deletion schedule.</p>
+  </div>
 
-    <h3>Option 2: Web-Based Request</h3>
-    <p>If you have uninstalled the app or cannot access it, submit a deletion request below. Use the email address associated with your Megenagna account.</p>
+  <form id="deletionForm" class="card" method="post"
+        action="https://umsfoyfwwmnzhqxgbggb.supabase.co/functions/v1/account-deletion">
+    <label for="email">E-mail address of your account</label>
+    <input id="email" name="email" type="email" required
+           maxlength="320" placeholder="you@example.com" />
 
-    <form class="deletion-form" method="post"
-          action="https://umsfoyfwwmnzhqxgbggb.supabase.co/functions/v1/account-deletion">
-        <label for="email">Email address of your account</label>
-        <input id="email" name="email" type="email" required placeholder="you@example.com">
+    <label for="reason">Reason (optional)</label>
+    <textarea id="reason" name="reason" maxlength="500"
+              placeholder="Tell us why you are leaving"></textarea>
 
-        <label for="reason">Reason (optional)</label>
-        <textarea id="reason" name="reason" maxlength="500" placeholder="Tell us why you are leaving"></textarea>
+    <label class="check">
+      <input type="checkbox" required />
+      <span>I understand that my account and content will be permanently deleted.</span>
+    </label>
 
-        <label class="check">
-            <input type="checkbox" required>
-            <span>I understand my account and content will be permanently deleted.</span>
-        </label>
+    <button type="submit">Request account deletion</button>
+    <p class="note">We may contact you at this address to verify that you own
+    the account before deleting it. Requests are handled within 7 days.</p>
+  </form>
 
-        <div class="button-container">
-            <button class="button" type="submit">Request Account Deletion</button>
-        </div>
-    </form>
-
-    <div class="box">
-        <p><strong>Prefer email?</strong> Send a message from the address registered to your account to:</p>
-        <p class="email-text">endaleabinet67@gmail.com</p>
-        <p>With the subject: <strong>Account Deletion Request - Megenagna</strong></p>
-    </div>
-
-    <div class="box">
-        <p><strong>Important:</strong> We may contact you at the address you provide to verify that you own the account before deleting it, to prevent unauthorized account removal.</p>
-    </div>
-
-    <h2>What Data is Deleted?</h2>
-    <p>When your account is deleted, we permanently remove the following:</p>
-    <ul>
-        <li>Your user profile (Display Name, Username, Bio, Avatar).</li>
-        <li>Your authentication credentials (Email and Password).</li>
-        <li>All direct messages, chat history, and community messages you sent.</li>
-        <li>All posts, comments, and likes you created.</li>
-        <li>Any media files (images, videos, audio) you uploaded to our servers.</li>
-    </ul>
-
-    <h2>What Data is Retained?</h2>
-    <p>We do not retain any personal data after an account deletion request is processed. However, please note:</p>
-    <ul>
-        <li><strong>Anonymous Analytics:</strong> Aggregated, non-personally identifiable data (e.g., total daily active users) may be retained.</li>
-        <li><strong>Legal Obligations:</strong> We may retain specific transaction records (e.g., Google Play purchase receipts) if required by tax or legal regulations, but these are not linked to your active profile.</li>
-    </ul>
-
-    <h2>Processing Time</h2>
-    <p>In-app deletions are processed immediately. Web requests are processed within <strong>7 business days</strong>. Once processed, your account cannot be recovered.</p>
-
-    <div class="footer">
-        &copy; 2026 Megenagna. All rights reserved.
-    </div>
-
-    <script>
-        (function () {
-            var status = new URLSearchParams(window.location.search).get("status");
-            var banner = document.getElementById("banner");
-            if (status === "ok") {
-                banner.className = "banner ok";
-                banner.textContent = "Request received. We may email you to verify ownership, then your account will be deleted within 7 business days.";
-                banner.style.display = "block";
-            } else if (status === "error") {
-                banner.className = "banner err";
-                banner.textContent = "The request could not be recorded. Please check your email address and try again, or email us directly.";
-                banner.style.display = "block";
-            }
-        })();
-    </script>
-
+  <p class="note"><a href="privacy.html">Privacy Policy</a> ·
+  <a href="terms.html">Terms of Service</a> ·
+  <a href="join/">Open in Megenagna</a></p>
+</main>
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var status = params.get("status");
+    var ok = document.getElementById("resultOk");
+    var err = document.getElementById("resultError");
+    if (status === "ok") {
+      ok.classList.remove("hidden");
+      document.getElementById("deletionForm").classList.add("hidden");
+    } else if (status === "error") {
+      err.classList.remove("hidden");
+    }
+  })();
+</script>
 </body>
 </html>

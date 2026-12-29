@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.megenagna.app",
+      "sha256_cert_fingerprints": [
+        "F0:7F:E2:54:09:E5:06:42:C4:88:31:7C:5B:66:2D:F0:61:83:F3:17:83:3C:F9:E8:B0:5B:E5:16:4A:9D:91:F6"
+      ]
+    }
+  }
+]
